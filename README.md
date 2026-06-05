@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # SalesTrack Pro
 
 Gamified sales employee tracking app (vanilla HTML/CSS/JS).
@@ -49,3 +50,6 @@ npx serve .
 | Employee | rahul@sales.com    | emp123    |
 
 Data is stored in `localStorage` under keys prefixed with `st_`.
+=======
+# SalesTrackPro
+>>>>>>> 9a73bee340cd31a60ebfc288d5506228542a4388
