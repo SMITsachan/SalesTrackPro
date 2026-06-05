@@ -1,0 +1,229 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SalesTrack Pro — My Dashboard</title>
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/employee.css">
+</head>
+<body>
+<div class="app">
+
+<!-- ===== SIDEBAR ===== -->
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon">ST</div>
+    <div class="brand-name">Sales<span>Track</span></div>
+  </div>
+  <div class="sidebar-role">Employee Portal</div>
+
+  <div class="nav-section-label">My Space</div>
+  <button class="nav-item active" onclick="nav('dashboard',this)">Dashboard<span class="nav-dot"></span></button>
+  <button class="nav-item" onclick="nav('sales',this)">Log Sales<span class="nav-dot"></span></button>
+  <button class="nav-item" onclick="nav('leaves',this)">Apply Leave<span class="nav-dot"></span></button>
+  <button class="nav-item" onclick="nav('profile',this)">My Profile<span class="nav-dot"></span></button>
+
+  <div class="nav-section-label">Company</div>
+  <button class="nav-item" onclick="nav('leaderboard',this)">Leaderboard<span class="nav-dot"></span></button>
+
+  <div class="sidebar-bottom">
+    <div class="sidebar-user" id="sidebar-user">
+      <div class="avatar avatar-sm" style="background:rgba(0,232,154,0.15);color:var(--junior);" id="side-avatar">?</div>
+      <div>
+        <div class="user-name" id="side-name">Loading…</div>
+        <div class="user-email" id="side-level">—</div>
+      </div>
+    </div>
+    <button class="btn-logout" onclick="logout()">Sign Out</button>
+  </div>
+</aside>
+
+<!-- ===== MAIN ===== -->
+<main class="main">
+
+  <!-- DASHBOARD -->
+  <div class="page active" id="page-dashboard">
+    <div class="page-header">
+      <div>
+        <div class="page-title" id="dash-greeting">Welcome!</div>
+        <div class="page-sub">Here's your performance at a glance</div>
+      </div>
+      <div id="dash-date" class="fs-xs text-muted2" style="align-self:flex-end;"></div>
+    </div>
+
+    <div id="levelup-banner"></div>
+
+    <div class="stats-row" id="my-stats"></div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Progress to Next Level</div>
+        <div id="level-progress"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">My Perks</div>
+        <div id="my-perks"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Recent Weekly Logs
+        <button class="btn btn-outline btn-sm" onclick="nav('sales', document.querySelectorAll('.nav-item')[1])">Log New Entry</button>
+      </div>
+      <div id="recent-logs"></div>
+    </div>
+  </div>
+
+  <!-- LOG SALES -->
+  <div class="page" id="page-sales">
+    <div class="page-header">
+      <div><div class="page-title">Log Weekly Sales</div><div class="page-sub">Enter your performance numbers for this week</div></div>
+    </div>
+
+    <div class="grid-2" style="align-items:start;">
+      <div class="card">
+        <div class="card-title">Weekly Entry Form</div>
+
+        <div class="form-group">
+          <label>Week Ending Date *</label>
+          <input type="date" id="s-date">
+        </div>
+        <div class="form-group">
+          <label>Sales Closed *</label>
+          <input type="number" id="s-sales" placeholder="0" min="0" oninput="previewPts()">
+          <div class="input-hint">Number of confirmed deals you closed this week</div>
+        </div>
+        <div class="form-group">
+          <label>Leads Generated *</label>
+          <input type="number" id="s-leads" placeholder="0" min="0" oninput="previewPts()">
+        </div>
+        <div class="form-group">
+          <label>Leads Converted</label>
+          <input type="number" id="s-converted" placeholder="0" min="0" oninput="previewPts()">
+          <div class="input-hint">Leads that turned into actual sales</div>
+        </div>
+        <div class="form-group">
+          <label>Your Weekly Target</label>
+          <input type="number" id="s-target" placeholder="10" min="0" oninput="previewPts()">
+          <div class="input-hint">Used to calculate target bonus</div>
+        </div>
+
+        <div id="s-preview"></div>
+        <div id="s-msg" class="form-msg mb-2"></div>
+        <button class="btn btn-primary btn-full btn-lg" onclick="logSales()">Submit Weekly Log →</button>
+      </div>
+
+      <div>
+        <div class="card mb-2">
+          <div class="card-title">Points Calculation Rules</div>
+          <div class="pts-hint">
+            <div class="pts-hint-row"><span>Sale Closed</span><span class="pts-val">× 10 pts</span></div>
+            <div class="pts-hint-row"><span>Lead Generated</span><span class="pts-val">× 3 pts</span></div>
+            <div class="pts-hint-row"><span>Lead Converted</span><span class="pts-val">+5 bonus pts</span></div>
+            <div class="pts-hint-row"><span>Hit Weekly Target</span><span class="pts-val">+20 pts</span></div>
+            <div class="pts-hint-row"><span>Exceed Weekly Target</span><span class="pts-val">+35 pts</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Previous Logs</div>
+          <div id="prev-logs"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPLY LEAVE -->
+  <div class="page" id="page-leaves">
+    <div class="page-header">
+      <div><div class="page-title">Apply for Leave</div><div class="page-sub">Submit a leave request for admin approval</div></div>
+    </div>
+
+    <div class="grid-2" style="align-items:start;">
+      <div class="card">
+        <div class="card-title">New Leave Request</div>
+        <div class="form-group">
+          <label>From Date *</label>
+          <input type="date" id="l-from" onchange="calcDays()">
+        </div>
+        <div class="form-group">
+          <label>To Date *</label>
+          <input type="date" id="l-to" onchange="calcDays()">
+        </div>
+        <div id="l-days-preview" style="font-size:0.82rem;color:var(--text2);margin-bottom:1rem;display:none;"></div>
+        <div class="form-group">
+          <label>Reason *</label>
+          <textarea id="l-reason" placeholder="Brief reason for your leave request…"></textarea>
+        </div>
+        <div id="l-msg" class="form-msg mb-2"></div>
+        <button class="btn btn-primary btn-full" onclick="applyLeave()">Submit Request →</button>
+      </div>
+
+      <div>
+        <div class="card mb-2">
+          <div class="card-title">Leave Balance This Month</div>
+          <div id="leave-balance"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">My Leave Requests</div>
+          <div id="my-leave-requests"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE -->
+  <div class="page" id="page-profile">
+    <div class="page-header">
+      <div><div class="page-title">My Profile</div><div class="page-sub">Your employee details and history</div></div>
+    </div>
+    <div id="profile-content"></div>
+  </div>
+
+  <!-- LEADERBOARD -->
+  <div class="page" id="page-leaderboard">
+    <div class="page-header">
+      <div><div class="page-title">Leaderboard</div><div class="page-sub">Company-wide rankings by total points</div></div>
+    </div>
+    <div style="max-width:720px;">
+      <div class="card">
+        <div class="card-title">All Employees <span id="lb-total" class="badge badge-info"></span></div>
+        <div id="lb-list"></div>
+      </div>
+    </div>
+  </div>
+
+</main>
+</div>
+
+<div id="confetti-container"></div>
+
+<div class="celebrate-overlay" id="celebrate">
+  <div class="celebrate-box">
+    <div class="celebrate-title">LEVEL UP!</div>
+    <div class="celebrate-sub" id="celebrate-text">You've unlocked new perks!</div>
+    <button class="btn btn-primary btn-full btn-lg" onclick="closeCelebrate()">Continue</button>
+  </div>
+</div>
+
+<script src="js/core/storage.js"></script>
+<script src="js/core/defaults.js"></script>
+<script src="js/core/data.js"></script>
+<script src="js/core/auth.js"></script>
+<script src="js/core/business.js"></script>
+<script src="js/core/seed.js"></script>
+<script src="js/shared/ui-helpers.js"></script>
+<script src="js/employee/context.js"></script>
+<script src="js/employee/dashboard.js"></script>
+<script src="js/employee/sales.js"></script>
+<script src="js/employee/leaves.js"></script>
+<script src="js/employee/profile.js"></script>
+<script src="js/employee/leaderboard.js"></script>
+<script src="js/employee/celebration.js"></script>
+<script src="js/employee/nav.js"></script>
+<script src="js/employee/init.js"></script>
+</body>
+</html>

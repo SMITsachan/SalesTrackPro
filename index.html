@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SalesTrack Pro — Login</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body class="login-page">
+
+<div class="bg-art">
+  <div class="bg-grid"></div>
+  <div class="bg-circle bc1"></div>
+  <div class="bg-circle bc2"></div>
+  <div class="bg-circle bc3"></div>
+</div>
+
+<div class="login-wrap">
+  <div class="login-left">
+    <div class="left-logo">
+      <div class="left-logo-icon">ST</div>
+      <div class="left-logo-name">Sales<span>Track</span> Pro</div>
+    </div>
+
+    <div>
+      <div class="left-headline">
+        Track.<br>Level Up.<br><span class="hl-accent">Perform.</span>
+      </div>
+      <ul class="left-features">
+        <li>Gamified employee level system</li>
+        <li>Weekly sales & lead tracking</li>
+        <li>Automated point calculation</li>
+        <li>Leave & salary management</li>
+        <li>Live performance leaderboard</li>
+      </ul>
+      <div class="level-pills">
+        <span class="badge badge-intern">Intern</span>
+        <span class="badge badge-junior">Junior</span>
+        <span class="badge badge-senior">Senior</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="login-right">
+    <div class="login-heading">Welcome back</div>
+    <div class="login-sub">Sign in to your account to continue</div>
+
+    <div class="role-tabs">
+      <button class="role-tab active" onclick="setRole('admin', this)">Admin / HR</button>
+      <button class="role-tab" onclick="setRole('employee', this)">Employee</button>
+    </div>
+
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" id="email" placeholder="you@company.com" autocomplete="email">
+    </div>
+
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="pass" placeholder="••••••••" autocomplete="current-password">
+    </div>
+
+    <div class="err-msg" id="err-msg">Invalid credentials. Please try again.</div>
+
+    <button class="login-btn" onclick="login()">Sign In →</button>
+
+    <div class="demo-hints">
+      <div class="demo-hint-title">Demo Credentials</div>
+      <div class="demo-hint-row"><span>Admin</span><span>admin@sales.com / admin123</span></div>
+      <div class="demo-hint-row"><span>Employee 1</span><span>rahul@sales.com / emp123</span></div>
+      <div class="demo-hint-row"><span>Employee 2</span><span>priya@sales.com / emp123</span></div>
+      <div class="demo-hint-row"><span>Employee 3</span><span>sneha@sales.com / emp123</span></div>
+    </div>
+  </div>
+</div>
+
+<script src="js/core/storage.js"></script>
+<script src="js/core/defaults.js"></script>
+<script src="js/core/data.js"></script>
+<script src="js/core/auth.js"></script>
+<script src="js/core/business.js"></script>
+<script src="js/core/seed.js"></script>
+<script src="js/pages/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Epilogue:wght@300;400;500;600&display=swap');
+
+:root {
+  --bg:       #080810;
+  --bg2:      #0d0d1a;
+  --surface:  #11111f;
+  --surface2: #18182a;
+  --surface3: #1f1f35;
+  --border:   #27274a;
+  --border2:  #323260;
+
+  --accent:   #ff4d1c;
+  --accent2:  #ff7a50;
+
+  --intern:   #00d4ff;
+  --junior:   #00e89a;
+  --senior:   #ffb800;
+
+  --text:     #ddddf5;
+  --text2:    #9898c0;
+  --text3:    #5a5a8a;
+
+  --green:    #00e89a;
+  --red:      #ff3b5c;
+  --blue:     #4d9fff;
+
+  --ff-head:  'Clash Display', sans-serif;
+  --ff-body:  'Epilogue', sans-serif;
+
+  --r-sm:  6px;
+  --r-md:  10px;
+  --r-lg:  16px;
+  --r-xl:  22px;
+
+  --shadow: 0 4px 32px rgba(0,0,0,0.5);
+  --shadow-accent: 0 0 24px rgba(255,77,28,0.18);
+}
